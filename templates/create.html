@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>创建游戏</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Microsoft YaHei', sans-serif;
+            background: #0a1628;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #e6edf3;
+        }
+        .box { width: 400px; padding: 30px; }
+        .title { font-size: 24px; color: #f0c040; text-align: center; margin-bottom: 25px; }
+        label { display: block; font-size: 14px; margin-bottom: 6px; color: #8b949e; }
+        input[type="text"] {
+            width: 100%; padding: 12px; border-radius: 8px;
+            border: 1px solid #30363d; background: #162447;
+            color: #e6edf3; font-size: 15px; margin-bottom: 20px;
+        }
+        .num-row { 
+            display: grid; 
+            grid-template-columns: repeat(4, 1fr); 
+            gap: 10px; 
+            margin-bottom: 20px; 
+        }
+        .num-btn {
+            padding: 10px 0; border-radius: 8px; border: 2px solid #30363d;
+            background: #162447; color: #8b949e; cursor: pointer; font-size: 14px;
+            text-align: center;
+            transition: all 0.2s;
+        }
+        .num-btn.active { border-color: #1f6feb; color: #1f6feb; background: #1a2d50; }
+        .num-btn input { display: none; }
+        .btn {
+            width: 100%; padding: 14px; border: none; border-radius: 10px;
+            font-size: 16px; font-weight: bold; cursor: pointer;
+            background: #1f6feb; color: #fff;
+        }
+        .btn:hover { background: #388bfd; }
+        .back { display: block; text-align: center; margin-top: 15px; color: #8b949e; text-decoration: none; font-size: 13px; }
+    </style>
+</head>
+<body>
+<div class="box">
+    <h2 class="title">创建游戏</h2>
+    <form method="POST">
+        <label>你的昵称</label>
+        <input type="text" name="name" placeholder="输入昵称" required>
+        <label>选择人数</label>
+        <div class="num-row">
+            <label class="num-btn"><input type="radio" name="total" value="6">6人</label>
+            <label class="num-btn"><input type="radio" name="total" value="7">7人</label>
+            <label class="num-btn"><input type="radio" name="total" value="8" checked>8人</label>
+            <label class="num-btn"><input type="radio" name="total" value="9">9人</label>
+            <label class="num-btn"><input type="radio" name="total" value="10">10人</label>
+            <label class="num-btn"><input type="radio" name="total" value="11">11人</label>
+            <label class="num-btn"><input type="radio" name="total" value="12">12人</label>
+        </div>
+        <button type="submit" class="btn">确认创建</button>
+    </form>
+    <a href="/" class="back">← 返回首页</a>
+</div>
+<script>
+document.querySelectorAll('.num-btn input').forEach(function(r) {
+    r.addEventListener('change', function() {
+        document.querySelectorAll('.num-btn').forEach(function(l) { l.classList.remove('active'); });
+        this.parentElement.classList.add('active');
+    });
+});
+// 默认选中8人
+document.querySelector('.num-btn input[value="8"]').checked = true;
+document.querySelector('.num-btn input[value="8"]').parentElement.classList.add('active');
+</script>
+</body>
+</html>
